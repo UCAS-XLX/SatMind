@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "satmind"
+version = "0.1.0"
+description = "SatMind: A Benchmark and Baseline for Target-Centric Satellite Video Understanding"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+dependencies = [
+  "accelerate>=0.34",
+  "decord>=0.6.0",
+  "einops>=0.7",
+  "ffmpeg-python>=0.2",
+  "imageio>=2.34",
+  "numpy>=1.24",
+  "opencv-python-headless>=4.8",
+  "peft>=0.13",
+  "Pillow>=10.0",
+  "pycocotools>=2.0",
+  "safetensors>=0.4",
+  "sentencepiece>=0.2",
+  "timm>=0.9",
+  "torch>=2.1",
+  "torchvision>=0.16",
+  "transformers>=4.47,<5",
+]
+
+[project.optional-dependencies]
+train = ["deepspeed>=0.14"]
+metrics = ["nltk>=3.8", "openai>=1.50", "rouge-score>=0.1.2"]
+
+[project.scripts]
+satmind-infer = "satmind.infer:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["satmind*"]
+

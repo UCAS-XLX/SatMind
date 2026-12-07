@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the SatMind paper."
+title: "SatMind: A Benchmark and Baseline for Target-Centric Satellite Video Understanding"
+type: software
+authors:
+  - family-names: Xu
+    given-names: Luxiao
+  - family-names: Zhu
+    given-names: Enze
+  - family-names: Chen
+    given-names: Zhan
+  - family-names: Wei
+    given-names: Kan
+  - family-names: Zhang
+    given-names: Peirong
+  - family-names: Zhang
+    given-names: Jingwen
+  - family-names: Wang
+    given-names: Lei
+version: 0.1.0
+license: Apache-2.0
