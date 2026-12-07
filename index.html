@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1f4ef">
+<title>SatMind · Target-Centric Satellite Video Understanding | AAAI 2027</title>
+<meta name="description" content="Explore SatMind, an AAAI 2027 benchmark and baseline for understanding individual targets in satellite videos. Browse real examples from five language tasks.">
+<meta property="og:title" content="SatMind · AAAI 2027">
+<meta property="og:description" content="A Benchmark and Baseline for Target-Centric Satellite Video Understanding">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://satmind-aaai27.resplendentoriole32.chatgpt.site/assets/satmind-satellite-video-share.jpg">
+<meta property="og:image:alt" content="An Earth-observation satellite looks down on Earth. Three separate illustrations show an alpaca in a white, aqua and pink jacket watching satellite video of a ship, an airplane and a train.">
+<link rel="icon" type="image/png" sizes="256x256" href="assets/satmind-logo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preload" href="assets/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="resources.js" defer></script>
+<script src="examples.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body><svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="i-target" viewBox="0 0 24 24"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m8 0h4a1 1 0 0 0 1-1v-4"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="i-paper" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v6h5M8 13h8m-8 4h6"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-14-4 18"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13C4 23 20 23 20 18.5v-13M4 12c0 4.6 16 4.6 16 0"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 8h6v6H6c0 2-1 3-3 4m11-10h6v6h-4c0 2-1 3-3 4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 5v14"/></symbol>
+<symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="m17 10 5-3v10l-5-3"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="17" r="2.5"/><circle cx="18.5" cy="6" r="2.5"/><path d="M5 14.5v-3a4 4 0 0 1 8 0v1a3 3 0 0 0 6 0v-4"/></symbol>
+<symbol id="i-message" viewBox="0 0 24 24"><path d="M20 14a3 3 0 0 1-3 3H9l-5 4v-4a3 3 0 0 1-2-3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3zM6 8h10m-10 4h6"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/></symbol>
+<symbol id="i-path" viewBox="0 0 24 24"><path d="M3 18h3l5-11 3 8 3-4h4"/><circle cx="3.5" cy="18" r="1.5"/></symbol>
+<symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h4"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 3h7v7M10 21H3v-7m18-11-7 7M3 21l7-7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-pic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m4 18 6-6 3 3 3-4 5 7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol></svg><a href="#content" class="skip">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-in"><a class="brand" href="#overview"><img class="brand-logo" src="assets/satmind-logo.png" alt="" width="40" height="40"><span>SatMind</span></a>
+<nav class="topnav" id="main-nav" aria-label="Page sections"><a href="#overview" data-section="overview">Overview</a><a href="#benchmark" data-section="benchmark">Benchmark</a><a href="#method" data-section="method">Method</a><a href="#results" data-section="results">Results</a></nav>
+<div class="head-actions"><a class="cite-top" href="#citation"><svg class="icon " aria-hidden="true"><use href="#i-quote"/></svg>Cite paper</a><button class="nav-toggle icon-btn" aria-label="Open navigation" aria-controls="main-nav" aria-expanded="false"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg></button></div></div>
+</header>
+<main id="content">
+<section id="overview" class="hero" aria-labelledby="paper-title">
+<div class="hero-backdrop" aria-hidden="true">
+  <img src="assets/hero-apron.webp" alt="" width="543" height="285">
+  <img src="assets/hero-ship-wake.webp" alt="" width="548" height="313">
+  <img src="assets/hero-rail-yard.webp" alt="" width="1100" height="693">
+  <img src="assets/hero-interchange.webp" alt="" width="336" height="328">
+  <img src="assets/hero-city-road.webp" alt="" width="499" height="335">
+  <img src="assets/hero-rail-junction.webp" alt="" width="940" height="491">
+  <img src="assets/hero-airfield.webp" alt="" width="1100" height="435">
+  <img src="assets/hero-harbor.webp" alt="" width="750" height="750">
+</div>
+<div class="wrap hero-in">
+<div class="hero-copy">
+<div class="hero-satellite">
+  <img src="assets/hero-satellite.webp" width="544" height="245" alt="An Earth-observation satellite scans the Earth below.">
+</div>
+<div class="venue"><span class="venue-tag"><span class="venue-mark"></span>AAAI 2027</span><span class="track">Main Technical Track</span></div>
+<h1 id="paper-title"><span class="big-name">Sat<span>Mind</span></span><span class="sr-only">: </span><span class="paper-title">A Benchmark and Baseline for<br class="desktop-br"> Target-Centric Satellite Video Understanding</span></h1>
+<div class="authors"><span class="author-line"><a href="https://openreview.net/profile?id=~Luxiao_Xu1" target="_blank" rel="noopener noreferrer" title="Luxiao Xu · OpenReview">Luxiao Xu<sup>1,2</sup></a><a href="https://scholar.google.com/citations?user=9k1flhEAAAAJ" target="_blank" rel="noopener noreferrer" title="Enze Zhu · Google Scholar">Enze Zhu<sup>1,2</sup></a><a href="https://scholar.google.com/citations?user=Bu_c46cAAAAJ" target="_blank" rel="noopener noreferrer" title="Zhan Chen · Google Scholar">Zhan Chen<sup>1,2</sup></a></span><span class="author-line"><a href="https://scholar.google.com/citations?user=hn7mn1EAAAAJ" target="_blank" rel="noopener noreferrer" title="Kan Wei · Google Scholar">Kan Wei<sup>1,2</sup></a><a href="https://github.com/Zhang-Peirong" target="_blank" rel="noopener noreferrer" title="Peirong Zhang · GitHub">Peirong Zhang<sup>1,2</sup></a><a href="mailto:zhangjingwen2024@iie.ac.cn"  title="Jingwen Zhang · Email">Jingwen Zhang<sup>2,3</sup></a><a href="https://aircas.ac.cn/sourcedb/cn/expert/yjy/202307/t20230707_6807425.html" target="_blank" rel="noopener noreferrer" title="Lei Wang · AIR, CAS">Lei Wang<sup>1,2</sup></a></span></div>
+<div class="hero-meta"><button data-dialog="aff-dialog"><svg class="icon " aria-hidden="true"><use href="#i-team"/></svg>Affiliations</button><span></span><button data-dialog="abstract-dialog"><svg class="icon " aria-hidden="true"><use href="#i-book"/></svg>Abstract</button></div>
+<div class="hero-actions"><a class="primary" href="#benchmark"><svg class="icon " aria-hidden="true"><use href="#i-target"/></svg>Explore benchmark</a><button class="resource" data-resource="arXiv" disabled title="Link coming soon" aria-label="arXiv, link coming soon"><svg class="icon " aria-hidden="true"><use href="#i-paper"/></svg>arXiv</button><button class="resource" data-resource="Code" disabled title="Link coming soon" aria-label="Code, link coming soon"><svg class="icon " aria-hidden="true"><use href="#i-code"/></svg>Code</button><button class="resource" data-resource="Datasets" disabled title="Link coming soon" aria-label="Datasets, link coming soon"><svg class="icon " aria-hidden="true"><use href="#i-database"/></svg>Datasets</button></div>
+</div>
+<div class="hero-illustrations">
+  <div id="alpaca-panels" class="alpaca-panels">
+    <img src="assets/alpaca-ship.webp" width="816" height="631" fetchpriority="high" alt="An alpaca watches a ship leaving a white wake on its monitor.">
+    <img src="assets/alpaca-airplane.webp" width="637" height="382" alt="An alpaca watches an airplane on the runway.">
+    <img src="assets/alpaca-train.webp" width="633" height="376" alt="An alpaca follows a train around a wooded bend.">
+  </div>
+  <div class="alpaca-picker" role="group" aria-label="Choose an illustration" hidden>
+    <button type="button" aria-controls="alpaca-panels" aria-pressed="true">Ship</button>
+    <button type="button" aria-controls="alpaca-panels" aria-pressed="false">Airplane</button>
+    <button type="button" aria-controls="alpaca-panels" aria-pressed="false">Train</button>
+  </div>
+</div>
+</div>
+</section>
+<div class="statistics">
+<div class="wrap stat-grid">
+<div class="stat"><span class="stat-icon blue"><svg class="icon " aria-hidden="true"><use href="#i-video"/></svg></span><div><strong>455</strong><span>Satellite videos</span></div></div>
+<div class="stat"><span class="stat-icon pink"><svg class="icon " aria-hidden="true"><use href="#i-route"/></svg></span><div><strong>10,559</strong><span>Target trajectories</span></div></div>
+<div class="stat"><span class="stat-icon violet"><svg class="icon " aria-hidden="true"><use href="#i-message"/></svg></span><div><strong>48,825</strong><span>Instructions</span></div></div>
+<div class="stat"><span class="stat-icon blue"><svg class="icon " aria-hidden="true"><use href="#i-scan"/></svg></span><div><strong>0.13<span class="pct">%</span></strong><span>Mean target area</span></div></div></div></div>
+<section class="section bench-section" id="benchmark">
+<div class="wrap">
+<div class="eyebrow"><i></i>SatMind-Bench</div>
+<h2>Benchmark explorer</h2><p class="lede">Explore five language tasks through satellite video examples, target annotations, and reference answers.</p>
+<div class="explorer">
+<div class="tablist" role="tablist" aria-label="Benchmark task"><button id="tab-description" data-task="description" role="tab" aria-controls="task-panel" aria-selected="true" tabindex="0"><svg class="icon " aria-hidden="true"><use href="#i-message"/></svg>Description</button><button id="tab-future" data-task="future" role="tab" aria-controls="task-panel" aria-selected="false" tabindex="-1"><svg class="icon " aria-hidden="true"><use href="#i-clock"/></svg>Future prediction</button><button id="tab-position" data-task="position" role="tab" aria-controls="task-panel" aria-selected="false" tabindex="-1"><svg class="icon " aria-hidden="true"><use href="#i-route"/></svg>Start–end QA</button><button id="tab-direction" data-task="direction" role="tab" aria-controls="task-panel" aria-selected="false" tabindex="-1"><svg class="icon " aria-hidden="true"><use href="#i-compass"/></svg>Direction QA</button><button id="tab-attribute" data-task="attribute" role="tab" aria-controls="task-panel" aria-selected="false" tabindex="-1"><svg class="icon " aria-hidden="true"><use href="#i-path"/></svg>Attribute QA</button></div>
+<div role="tabpanel" id="task-panel" aria-labelledby="tab-description">
+<div class="example-bar">
+<div class="ex-title"><span class="ex-dot"></span>
+<h3 id="task-title">Target description</h3></div>
+</div>
+<div class="sample-grid">
+<figure class="sample-media">
+  <div class="video-stage">
+    <video id="sample-video" controls playsinline muted loop preload="metadata"
+           src="assets/sequences/ootb_train_6_obj1.mp4"
+           poster="assets/sequences/ootb_train_6_obj1.webp"
+           aria-label="Target description example" aria-describedby="sample-video-caption">
+      Your browser cannot play embedded videos.
+    </video>
+  </div>
+  <figcaption id="sample-video-caption">The red box follows the annotated target. <span id="future-video-note" hidden>This clip shows the first 30% of the sequence after the target appears.</span></figcaption>
+</figure>
+<div class="question-side">
+<div class="sample-kind" id="sample-kind">Open-ended</div>
+<h4>Question</h4><p id="question-text"></p><ol id="question-options" type="A" hidden></ol><details class="answer" id="answer-box" open><summary>Reference answer <svg class="icon " aria-hidden="true"><use href="#i-chev-down"/></svg></summary><p id="answer-text"></p></details></div></div></div></div>
+<div class="benchmark-foot"><p>SatMind-Bench covers aircraft, vehicles, ships, and trains. The split assigns 356 videos to training, 56 to validation, and 43 to testing. Each video and all its targets stay in one split.</p><span id="task-count"></span></div></div>
+</section>
+<section class="section method-section" id="method">
+<div class="wrap">
+<div class="eyebrow"><i></i>SatMind baseline</div>
+<h2>Following the same target</h2><p class="lede">A first-frame region tells SatMind which object to follow. A visual trajectory tube and geometric prompts carry its identity and motion into the answer.</p>
+<figure class="paper-figure"><a href="assets/architecture.webp" data-figure="SatMind architecture" aria-label="Enlarge SatMind architecture"><img src="assets/architecture.webp" loading="lazy" width="2100" height="930" alt="SatMind architecture connecting global context, first-frame region prototypes, temporal propagation, and the multimodal decoder."><span class="expand-fig"><svg class="icon " aria-hidden="true"><use href="#i-expand"/></svg></span></a></figure>
+<div class="method-notes"><div>
+<h3>Anchor the identity</h3><p>Multiple prototypes describe the target inside its initial region, helping distinguish it from similar neighbors.</p></div><div>
+<h3>Trace the motion</h3><p>Regional features form a tube across frames. Changes in the target center encode direction and displacement.</p></div><div>
+<h3>Generate the answer</h3><p>The decoder combines scene context, target features, and trajectory geometry with the language query.</p></div></div></div>
+</section>
+<section class="section results-section" id="results">
+<div class="wrap">
+<div class="eyebrow"><i></i>Evaluation</div>
+<h2>Benchmark results</h2><p class="lede">SatMind scores <strong>53.06</strong> on overall TE and answers <strong>1,940 of 2,602</strong> multiple-choice questions correctly (74.56%). It leads EarthDial-4B by 4.95 points on TE and an estimated 6.41 percentage points on QA accuracy.</p>
+<div class="result-box">
+<div class="result-controls" role="group" aria-label="Evaluation task"><button aria-pressed="true" data-result="d">Open-ended generation</button><button aria-pressed="false" data-result="q">Multiple-choice QA</button></div>
+<div class="table-scroll"><table id="scores"></table></div>
+<div class="results-foot"><button id="show-all" type="button" aria-expanded="false">Show all comparisons</button><span>Higher scores are better.</span></div></div><p id="metric-note" class="metric-note"></p>
+<details class="qual"><summary>Qualitative comparisons <svg class="icon " aria-hidden="true"><use href="#i-chev-down"/></svg></summary><p>Target descriptions and future predictions from SatMind, GPT-4o, and Artemis.</p>
+<figure class="paper-figure"><a href="assets/qualitative.webp" data-figure="Qualitative comparisons" aria-label="Enlarge qualitative comparisons"><img alt="Paper examples comparing predicted motion and target descriptions for SatMind, GPT-4o and Artemis." loading="lazy" width="2100" height="986" src="assets/qualitative.webp"><span class="expand-fig"><svg class="icon " aria-hidden="true"><use href="#i-expand"/></svg></span></a></figure></details></div>
+</section>
+<section id="citation" class="section cite-section">
+<div class="wrap">
+<div class="cite-row"><div>
+<div class="eyebrow"><i></i>Reference</div>
+<h2>Cite SatMind</h2></div><button id="copy-citation" class="copy-btn"><svg class="icon " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy BibTeX</span></button></div><pre><code id="bib">@inproceedings{xu2027satmind,
+  title     = {{SatMind}: A Benchmark and Baseline for
+               Target-Centric Satellite Video Understanding},
+  author    = {Xu, Luxiao and Zhu, Enze and Chen, Zhan
+               and Wei, Kan and Zhang, Peirong and Zhang, Jingwen and Wang, Lei},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
+<div class="cite-links"><a href="satmind.bib" download>Download .bib</a></div><span id="copy-status" role="status" class="sr-only"></span></div>
+</section>
+</main>
+<footer>
+<div class="wrap footer-in"><a href="#overview" class="brand"><img class="brand-logo" src="assets/satmind-logo.png" alt="" width="40" height="40"><span>SatMind</span></a><span>AAAI 2027</span></div>
+</footer>
+<dialog id="abstract-dialog" aria-labelledby="abs-title"><button class="close icon-btn" aria-label="Close dialog" data-close><svg class="icon " aria-hidden="true"><use href="#i-x"/></svg></button>
+<div class="eyebrow"><i></i>SatMind</div>
+<h2 id="abs-title">Abstract</h2>
+<div class="abstract-copy"><p>Vision language models and video large language models can generate descriptions and answer questions for natural videos, but their performance degrades substantially when reasoning about a specified target in satellite videos. This limitation arises from two major challenges. First, <strong>target confusion</strong> occurs because satellite targets are extremely small, occupying less than 0.2% of a frame on average, and are often surrounded by visually similar instances, causing the query to be incorrectly associated with a neighboring target. </p><p>Second, <strong>trajectory confusion</strong> arises because target motion is subtle under the overhead view, while clouds, shadows, and imaging noise further hinder the understanding of motion direction, trajectory attributes, and future trends. </p><p>To facilitate systematic research on these challenges, we construct <strong>SatMind-Bench</strong>, the first large-scale benchmark for target-centric satellite video understanding. It contains 455 satellite videos and 48.83K instructions, covering four target categories and five complementary tasks that test target correspondence, trajectory reasoning, and future motion prediction. </p><p>We further propose <strong>SatMind</strong>, a unified baseline that anchors the specified target using its initial region and multiple identity prototypes, propagates target information across frames to construct a visual trajectory tube, and incorporates explicit geometric trajectory prompts to condition language generation on the specified target and its estimated motion. Together with a three-stage training strategy progressing from regional semantics to trajectory reasoning, SatMind attains the highest aggregate scores, with a 4.95-point lead in TE and an estimated 6.41-point lead in QA accuracy over the strongest competing model.</p></div>
+</dialog>
+<dialog id="aff-dialog" aria-labelledby="aff-title"><button class="close icon-btn" aria-label="Close dialog" data-close><svg class="icon " aria-hidden="true"><use href="#i-x"/></svg></button>
+<div class="eyebrow"><i></i>SatMind</div>
+<h2 id="aff-title">Authors &amp; affiliations</h2>
+<div class="authors dialog-auth"></div><ol class="affiliations"><li>Aerospace Information Research Institute, Chinese Academy of Sciences</li><li>University of Chinese Academy of Sciences</li><li>Institute of Information Engineering, Chinese Academy of Sciences</li></ol>
+</dialog>
+<dialog class="lightbox" id="image-dialog" aria-labelledby="image-title">
+<div class="lightbar">
+<h3 id="image-title">Satellite frame</h3><button class="close icon-btn" aria-label="Close dialog" data-close><svg class="icon " aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<div class="lightbody"><img id="large-image" alt=""></div><a id="original-image" target="_blank" rel="noopener">Open full-size image</a>
+</dialog></body>
+</html>
